@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: berry-doxies
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: RESEND_API_KEY
+        sync: false
+      - key: INQUIRY_FROM_EMAIL
+        sync: false

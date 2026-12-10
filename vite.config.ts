@@ -11,20 +11,23 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { ConfigEnv } from "vite";
 
-export default defineConfig(({ command }) => {
-  if (command === "serve") {
+const config = defineConfig({
+  nitro: { preset: "node-server" },
+  tanstackStart: {
+    // Keep TanStack Start's SSR error wrapper as the Nitro server entry.
+    server: { entry: "server" },
+  },
+});
+
+export default async (env: ConfigEnv) => {
+  if (env.command === "serve") {
     const localVarsPath = resolve(dirname(fileURLToPath(import.meta.url)), ".dev.vars");
     if (existsSync(localVarsPath)) {
       process.loadEnvFile(localVarsPath);
     }
   }
 
-  return {
-    tanstackStart: {
-      // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-      // nitro/vite builds from this
-      server: { entry: "server" },
-    },
-  };
-});
+  return config(env);
+};
