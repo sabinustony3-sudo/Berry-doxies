@@ -14,9 +14,14 @@ import { fileURLToPath } from "node:url";
 import type { ConfigEnv } from "vite";
 
 const config = defineConfig({
-  nitro: { preset: "node-server" },
+  nitro: {
+    preset: "cloudflare_module",
+    cloudflare: {
+      deployConfig: true,
+      wrangler: { name: "berrydoxies" },
+    },
+  },
   tanstackStart: {
-    // Keep TanStack Start's SSR error wrapper as the Nitro server entry.
     server: { entry: "server" },
   },
 });
