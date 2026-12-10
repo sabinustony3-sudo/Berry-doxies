@@ -9,7 +9,7 @@ export function PuppyCard({ pup }: { pup: Pup }) {
   const saved = ids.includes(pup.id);
   return (
     <article className="puppy-card">
-      <div className="puppy-image">
+      <div className={`puppy-image ${pup.id === "puppy-max" ? "puppy-image-max" : ""}`}>
         <Link to="/puppies/$id" params={{ id: pup.id }} aria-label={`Meet ${pup.name}`}>
           <Photo src={pup.image} label={`${pup.name}’s portrait`} />
         </Link>
@@ -38,6 +38,32 @@ export function PuppyCard({ pup }: { pup: Pup }) {
         </div>
         <p className="coat-label">{pup.coatLabel} Dachshund</p>
         <p className="puppy-blurb">{pup.blurb}</p>
+        <dl className="puppy-facts">
+          <div>
+            <dt>Coat</dt>
+            <dd>{pup.coatLabel}</dd>
+          </div>
+          <div>
+            <dt>Weight</dt>
+            <dd>{pup.weight}</dd>
+          </div>
+          <div>
+            <dt>Energy</dt>
+            <dd>{pup.energy === "calm" ? "Calm" : "Playful"}</dd>
+          </div>
+          <div>
+            <dt>Household</dt>
+            <dd>{pup.company === "family" ? "Family" : "Solo Companion"}</dd>
+          </div>
+          <div>
+            <dt>Fee</dt>
+            <dd>
+              {pup.fee === null
+                ? "Please ask"
+                : pup.fee.toLocaleString("en-US", { style: "currency", currency: "USD" })}
+            </dd>
+          </div>
+        </dl>
         <Button variant="link" asChild className="details-link">
           <Link to="/puppies/$id" params={{ id: pup.id }}>
             View details <ArrowUpRight />

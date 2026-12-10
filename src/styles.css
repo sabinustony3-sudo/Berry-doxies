@@ -503,15 +503,37 @@
   overflow: hidden;
   border-radius: 4px;
 }
+.puppy-image:has(.photo-loaded > img:not([hidden])) {
+  aspect-ratio: auto;
+}
+.puppy-image.puppy-image-max:has(.photo-loaded > img:not([hidden])) {
+  aspect-ratio: 0.56;
+}
 .puppy-image > a {
   display: block;
   height: 100%;
 }
-.puppy-image .photo {
-  transition: transform 0.4s;
+.puppy-image:has(.photo-loaded > img:not([hidden])) > a,
+.puppy-image:has(.photo-loaded > img:not([hidden])) .photo {
+  height: auto;
 }
-.puppy-image:hover .photo {
-  transform: scale(1.025);
+.puppy-image .photo {
+  height: 100%;
+}
+.puppy-image .photo > img {
+  object-fit: contain;
+}
+.puppy-image:has(.photo-loaded > img:not([hidden])) .photo > img {
+  height: auto;
+}
+.puppy-image.puppy-image-max:has(.photo-loaded > img:not([hidden])) > a,
+.puppy-image.puppy-image-max:has(.photo-loaded > img:not([hidden])) .photo {
+  height: 100%;
+}
+.puppy-image.puppy-image-max:has(.photo-loaded > img:not([hidden])) .photo > img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .availability {
   position: absolute;
@@ -575,6 +597,24 @@
   margin-top: 12px;
   min-height: 38px;
   line-height: 1.8;
+}
+.puppy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  border-block: 1px solid var(--border);
+  padding-block: 16px;
+  margin-block: 16px;
+}
+.puppy-facts dt {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.puppy-facts dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .details-link {
   padding: 0;
@@ -1236,8 +1276,24 @@
 .profile-only-photo {
   aspect-ratio: 1;
 }
+.profile-only-photo.photo-loaded:has(> img:not([hidden])) {
+  aspect-ratio: auto;
+  height: auto;
+}
 .profile-only-photo > img {
   object-fit: contain;
+  object-position: center;
+}
+.profile-only-photo.photo-loaded > img {
+  height: auto;
+}
+.profile-only-photo.profile-photo-max.photo-loaded:has(> img:not([hidden])) {
+  aspect-ratio: 0.56;
+  height: auto;
+}
+.profile-only-photo.profile-photo-max.photo-loaded > img {
+  height: 100%;
+  object-fit: cover;
   object-position: center;
 }
 .back-link {
@@ -1527,18 +1583,8 @@
     padding: 0;
     min-height: 35px;
   }
-  .available-section .puppy-grid {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-  .available-section .puppy-card {
-    flex: 0 0 92%;
-    max-width: 380px;
-    scroll-snap-align: start;
+  .puppy-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .puppy-image {
     aspect-ratio: 0.83;

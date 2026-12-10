@@ -42,7 +42,11 @@ function PuppyProfile() {
       <SampleNotice />
       <div className="profile-grid">
         <div className="profile-photo-only">
-          <Photo src={pup.hero} label={`${pup.name}’s portrait`} className="profile-only-photo" />
+          <Photo
+            src={pup.hero}
+            label={`${pup.name}’s portrait`}
+            className={`profile-only-photo ${pup.id === "puppy-max" ? "profile-photo-max" : ""}`}
+          />
         </div>
         <div className="profile-copy">
           <span className={`availability ${pup.status === "reserve" ? "on-hold" : ""}`}>
@@ -66,10 +70,6 @@ function PuppyProfile() {
             <div>
               <dt>Energy</dt>
               <dd>{pup.energy}</dd>
-            </div>
-            <div>
-              <dt>Ideal home</dt>
-              <dd>{pup.space === "yard" ? "Home with yard" : "Apartment"}</dd>
             </div>
             <div>
               <dt>Household</dt>
